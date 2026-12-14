@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111211">
 <title>Market Street, 1906 · Live GLSL restoration</title>
@@ -2325,13 +2326,13 @@ function trim(k){
  }
  for(const [i,f] of monos)if(i<k-2||i>k+1){release(f.pic,...f.py,f.tint);monos.delete(i)}
  for(const [i,f] of flows)if(i<k-2||i>k){release(f.f,f.b);flows.delete(i)}
- for(const i of packets.keys())if(i<k-32||i>k+60)packets.delete(i);
+ for(const i of packets.keys())if(i<k-32||i>k+80)packets.delete(i);
 }
 async function sourceWindow(k){
  const a=pin(k-13),b=pin(k+12),first=a&~15,last=b&~15;
  if(!useMedia){
    for(let g=first;g<=last;g+=16)packet(g);
-   if(playing)for(let g=last+16;g<=last+32&&g<N;g+=16)packet(g);
+   if(playing)for(let g=last+16;g<=last+64&&g<N;g+=16)packet(g);
  }
  for(let j=a;j<=b;j++){
    if(raw.has(j))continue;
@@ -2391,6 +2392,16 @@ async function pump(){
      if(goal!==k||reset){release(next[2]);return}
      screen=next;frame=k;draw();
      const e=gl.getError();if(e)throw Error('WebGL error '+e+'.');
+   }
+   // Starting or resuming near a group boundary can leave just one
+   // exposure of headroom. Prime the next packet before starting the clock.
+   if(playing&&deadline===0&&!useMedia){
+     const next=(pin(k+12)&~15)+16;
+     if(next<N){
+       for(let g=next;g<Math.min(next+48,N);g+=16)packet(g);
+       await packet(next);
+       if(k!==goal||reset)return;
+     }
    }
    status('');$('#retry').hidden=true;
    showTime(k);
