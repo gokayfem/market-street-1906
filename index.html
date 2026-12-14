@@ -69,10 +69,13 @@ footer p{margin:0}.small{font-size:12px}
 @media(max-width:730px){main{width:94vw}header{display:block}h1{font-size:clamp(33px,9.85vw,44px);line-height:1.08}nav{margin:15px 0 0;gap:22px}.meta{font-size:10px}.caption{font-size:9px;letter-spacing:.08em}.caption span{gap:6px}.caption span:before{width:11px}.count{font-size:11px;margin-left:5px}.cluster:last-child{gap:4px}.cluster{gap:0}#toggle{width:36px;height:36px;margin-right:0}.bar{column-gap:2px;grid-template-columns:auto 1fr}.modes{width:100%;justify-content:space-evenly}.modes button{flex:auto;padding:0 7px}footer{font-size:12px}.small{font-size:11px}.jump{font-size:12px;gap:3px}}
 @media(max-width:385px){.jump span,.count .total{display:none}.jump svg{width:20px;height:20px}.cluster:last-child{gap:10px}}
 @media(max-height:510px) and (orientation:landscape){#stage:is(:fullscreen,.sim) #view{width:min(100%,calc((100dvh - 95px) * var(--ar)))}.bar{grid-template-columns:1fr auto 1fr}.modes,.cluster:last-child{grid-area:auto}.modes button{font-size:12px;padding:0 7px}.caption{display:none}.count .total{display:none}.jump span{display:none}}
+nav{flex-wrap:wrap}
+@media(max-width:950px){header{display:block}nav{margin-top:14px;gap:18px}}
+@media(max-width:390px){nav{gap:13px}nav a{font-size:12px;gap:4px}}
 </style>
 <main>
 <header><div><div class="meta">San Francisco <i></i> 14 April 1906</div><h1>A Trip Down <em>Market Street</em></h1></div>
-<nav><a id="source" href="Market-Street-1906.metal" download="Market-Street-1906.metal">Metal shader <svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
+<nav><a href="glsl.html" style="color:var(--gold)">Live GLSL <svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a id="source" href="Market-Street-1906.metal" download="Market-Street-1906.metal">Metal shader <svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
 <a id="direct" href="https://v3b.fal.media/files/b/0ab66663/f8jNPSe6LeKv6KDQ7dqEX_Market-Street-1906.mp4" target="_blank" rel="noopener">Open MP4 <svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></nav></header>
 <section id="stage" data-mode="0" aria-label="Film comparison">
 <div id="view"><div class="caption"><span id="left">Original scan</span><span id="right">Color restoration</span></div>
